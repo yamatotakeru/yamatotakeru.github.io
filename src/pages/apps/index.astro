@@ -17,41 +17,47 @@ const apps = (await getCollection('apps')).sort(
     </p>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    {apps.map((app) => {
-      const status = APP_STATUS_STYLE[app.data.status] ?? APP_STATUS_STYLE.wip;
-      return (
-        <a
-          href={`/apps/${app.id}`}
-          class="group rounded-lg border border-[#1b2e28] bg-[#0e151b] p-5 flex flex-col justify-between gap-4 hover:border-emerald-500/70 transition-colors"
-        >
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2 font-mono text-xs">
-              <span class="text-[#7b968a]">{app.data.category}</span>
-              <span class={`text-[10px] px-2 py-0.5 rounded border ${status.className}`}>
-                {status.label}
-              </span>
-            </div>
-            <h2 class="font-mono text-lg font-bold text-[#e2f5ea] group-hover:text-emerald-300 transition-colors">
-              {app.data.title}
-            </h2>
-            <p class="text-xs sm:text-sm text-[#7b968a] leading-relaxed">{app.data.summary}</p>
-          </div>
-          <div class="space-y-3 pt-3 border-t border-[#162620]">
-            <div class="flex flex-wrap gap-1.5">
-              {app.data.tech.map((t) => (
-                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#112029] text-cyan-300">
-                  {t}
+  {apps.length === 0 ? (
+    <div class="rounded-lg border border-dashed border-[#1b2e28] bg-[#0e151b]/60 p-8 font-mono text-xs sm:text-sm text-[#7b968a]">
+      <span class="text-emerald-400">$</span> total 0 — まだ公開中のアプリはありません。
+    </div>
+  ) : (
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {apps.map((app) => {
+        const status = APP_STATUS_STYLE[app.data.status] ?? APP_STATUS_STYLE.wip;
+        return (
+          <a
+            href={`/apps/${app.id}`}
+            class="group rounded-lg border border-[#1b2e28] bg-[#0e151b] p-5 flex flex-col justify-between gap-4 hover:border-emerald-500/70 transition-colors"
+          >
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                <span class="text-[#7b968a]">{app.data.category}</span>
+                <span class={`text-[10px] px-2 py-0.5 rounded border ${status.className}`}>
+                  {status.label}
                 </span>
-              ))}
+              </div>
+              <h2 class="font-mono text-lg font-bold text-[#e2f5ea] group-hover:text-emerald-300 transition-colors">
+                {app.data.title}
+              </h2>
+              <p class="text-xs sm:text-sm text-[#7b968a] leading-relaxed">{app.data.summary}</p>
             </div>
-            <div class="flex items-center justify-between font-mono text-xs text-[#7b968a]">
-              <span>{formatDate(app.data.publishedAt)}</span>
-              <span class="text-emerald-400">詳細・デモを見る →</span>
+            <div class="space-y-3 pt-3 border-t border-[#162620]">
+              <div class="flex flex-wrap gap-1.5">
+                {app.data.tech.map((t) => (
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#112029] text-cyan-300">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div class="flex items-center justify-between font-mono text-xs text-[#7b968a]">
+                <span>{formatDate(app.data.publishedAt)}</span>
+                <span class="text-emerald-400">詳細・デモを見る →</span>
+              </div>
             </div>
-          </div>
-        </a>
-      );
-    })}
-  </div>
+          </a>
+        );
+      })}
+    </div>
+  )}
 </BaseLayout>

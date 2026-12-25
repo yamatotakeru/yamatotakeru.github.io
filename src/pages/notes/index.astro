@@ -19,33 +19,39 @@ const notes = (await getCollection('notes')).sort(
     </p>
   </div>
 
-  <div class="space-y-3">
-    {notes.map((note) => {
-      const stage = NOTE_STAGE_STYLE[note.data.stage] ?? NOTE_STAGE_STYLE.growing;
-      return (
-        <a
-          href={`/notes/${note.id}`}
-          class="block group rounded-lg border border-[#1b2e28] bg-[#0e151b] p-5 hover:border-emerald-500/70 transition-colors"
-        >
-          <div class="flex flex-wrap items-center gap-2 mb-2 font-mono text-xs">
-            <time class="text-[#7b968a]">{formatDate(note.data.publishedAt)}</time>
-            <span class={`text-[10px] px-2 py-0.5 rounded border ${stage.className}`}>
-              {stage.label}
-            </span>
-            {note.data.tags.map((tag) => (
-              <span class="text-[11px] px-2 py-0.5 rounded bg-[#112029] text-cyan-300">
-                #{tag}
+  {notes.length === 0 ? (
+    <div class="rounded-lg border border-dashed border-[#1b2e28] bg-[#0e151b]/60 p-8 font-mono text-xs sm:text-sm text-[#7b968a]">
+      <span class="text-emerald-400">$</span> total 0 — まだ公開中のノートはありません。
+    </div>
+  ) : (
+    <div class="space-y-3">
+      {notes.map((note) => {
+        const stage = NOTE_STAGE_STYLE[note.data.stage] ?? NOTE_STAGE_STYLE.growing;
+        return (
+          <a
+            href={`/notes/${note.id}`}
+            class="block group rounded-lg border border-[#1b2e28] bg-[#0e151b] p-5 hover:border-emerald-500/70 transition-colors"
+          >
+            <div class="flex flex-wrap items-center gap-2 mb-2 font-mono text-xs">
+              <time class="text-[#7b968a]">{formatDate(note.data.publishedAt)}</time>
+              <span class={`text-[10px] px-2 py-0.5 rounded border ${stage.className}`}>
+                {stage.label}
               </span>
-            ))}
-          </div>
-          <h2 class="font-mono text-base sm:text-lg font-bold text-[#e2f5ea] group-hover:text-emerald-300 transition-colors">
-            {note.data.title}
-          </h2>
-          <p class="mt-1.5 text-xs sm:text-sm text-[#7b968a] leading-relaxed">
-            {note.data.summary}
-          </p>
-        </a>
-      );
-    })}
-  </div>
+              {note.data.tags.map((tag) => (
+                <span class="text-[11px] px-2 py-0.5 rounded bg-[#112029] text-cyan-300">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+            <h2 class="font-mono text-base sm:text-lg font-bold text-[#e2f5ea] group-hover:text-emerald-300 transition-colors">
+              {note.data.title}
+            </h2>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#7b968a] leading-relaxed">
+              {note.data.summary}
+            </p>
+          </a>
+        );
+      })}
+    </div>
+  )}
 </BaseLayout>

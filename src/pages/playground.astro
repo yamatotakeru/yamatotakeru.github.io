@@ -1,7 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FocusTimer from '../components/FocusTimer';
-import IdeaScorer from '../components/IdeaScorer';
 ---
 
 <BaseLayout title="Playground" description="サイト内でそのまま動かせる React Web アプリの実験場">
@@ -15,8 +13,7 @@ import IdeaScorer from '../components/IdeaScorer';
     </p>
   </div>
 
-  <div class="space-y-8">
-    <FocusTimer client:load />
-    <IdeaScorer client:load />
+  <div class="rounded-lg border border-dashed border-[#1b2e28] bg-[#0e151b]/60 p-8 font-mono text-xs sm:text-sm text-[#7b968a]">
+    <span class="text-emerald-400">$</span> total 0 — まだ公開中の Web アプリはありません。
   </div>
 </BaseLayout>
