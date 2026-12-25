@@ -44,12 +44,22 @@ const status = APP_STATUS_STYLE[app.data.status] ?? APP_STATUS_STYLE.wip;
         ))}
       </div>
 
-      {(app.data.repoUrl || app.data.demoPath) && (
+      {(app.data.appUrl || app.data.repoUrl || app.data.demoPath) && (
         <div class="flex flex-wrap gap-3 mt-5 font-mono text-xs">
+          {app.data.appUrl && (
+            <a
+              href={app.data.appUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded bg-emerald-500 text-[#080c10] font-bold hover:bg-emerald-400 transition-colors"
+            >
+              アプリを開く ↗
+            </a>
+          )}
           {app.data.demoPath && (
             <a
               href={app.data.demoPath}
-              class="px-3.5 py-2 rounded bg-emerald-500 text-[#080c10] font-bold hover:bg-emerald-400 transition-colors"
+              class="px-3.5 py-2 rounded border border-[#1b2e28] bg-[#0e151b] text-emerald-300 hover:border-emerald-500/60 transition-colors"
             >
               Playground で開く →
             </a>

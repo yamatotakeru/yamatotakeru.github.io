@@ -13,6 +13,7 @@ const apps = defineCollection({
     status: z.enum(['live', 'beta', 'wip', 'archived']).default('wip'),
     category: z.string().default('Web App'),
     tech: z.array(z.string()).default([]),
+    appUrl: z.string().url().optional(),
     repoUrl: z.string().url().optional(),
     demoPath: z.string().optional(),
     publishedAt: z.coerce.date(),
