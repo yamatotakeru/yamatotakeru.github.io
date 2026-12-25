@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FocusTimer from '../components/FocusTimer';
+import IdeaScorer from '../components/IdeaScorer';
+---
+
+<BaseLayout title="Playground" description="サイト内でそのまま動かせる React Web アプリの実験場">
+  <div class="mb-8">
+    <div class="font-mono text-xs text-emerald-400 mb-2">$ ./playground --interactive</div>
+    <h1 class="font-mono text-2xl sm:text-3xl font-extrabold text-[#e2f5ea]">
+      Web App Playground
+    </h1>
+    <p class="mt-2 text-sm text-[#7b968a] leading-relaxed">
+      作成した小さな Web アプリや思考ツールを、ページ内でそのまま動かせる実験場です。<code class="font-mono text-cyan-300">src/components/</code> に React コンポーネントを追加してここに並べるだけで増やせます。
+    </p>
+  </div>
+
+  <div class="space-y-8">
+    <FocusTimer client:load />
+    <IdeaScorer client:load />
+  </div>
+</BaseLayout>

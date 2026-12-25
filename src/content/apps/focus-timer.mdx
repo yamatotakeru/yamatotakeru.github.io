@@ -1,0 +1,32 @@
+---
+title: FocusTimer Web
+summary: ブラウザ完結で動くシンプルな作業タイマー。サーバーレス＆localStorage保存で、このページ内でそのまま動作します。
+status: live
+category: Web App
+tech:
+  - Astro
+  - React
+  - TypeScript
+  - Tailwind CSS
+demoPath: /playground
+publishedAt: 2026-12-25
+featured: true
+---
+
+import FocusTimer from '../../components/FocusTimer';
+
+## 実際にここで動かせます
+
+MDX ファイル内で React コンポーネントを読み込むことで、**アプリの紹介記事の中に動作する本体をそのまま埋め込む**ことができます（`Demo 10s` を押すと10秒で完了カウントが増える動作をすぐ確認できます）。
+
+<FocusTimer client:load />
+
+## 作った背景・設計の思考
+
+1. **ログインやバックエンドを持たない設計**  
+   個人ツールは「開いて1秒で使える」ことが最重要だと考え、DB を使わずブラウザの `localStorage` だけに完了回数を保存する構成にしました。
+2. **Astro Islands の活用**  
+   記事の文章部分はゼロ JS の静的 HTML として配信し、タイマーの箱だけ `client:load` で React を動かしています。
+3. **今後の拡張アイデア**  
+   - 完了時にブラウザ通知や控えめなビープ音を鳴らす
+   - 日別の集中回数を簡易グラフで可視化する

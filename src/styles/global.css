@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: #080c10;
+    color: #e2f5ea;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background-color: #080c10;
+    color: #e2f5ea;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  ::selection {
+    background-color: rgba(52, 211, 153, 0.28);
+    color: #ecfdf5;
+  }
+}
+
+/* Markdown / MDX 記事用のターミナル風スタイル */
+.prose-terminal {
+  color: #cbd5e1;
+  line-height: 1.85;
+  font-size: 0.975rem;
+}
+
+.prose-terminal h2 {
+  color: #34d399;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #1b2e28;
+}
+
+.prose-terminal h3 {
+  color: #e2f5ea;
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.prose-terminal p {
+  margin-bottom: 1.15rem;
+}
+
+.prose-terminal ul,
+.prose-terminal ol {
+  margin-bottom: 1.2rem;
+  padding-left: 1.4rem;
+}
+
+.prose-terminal ul {
+  list-style-type: disc;
+}
+
+.prose-terminal ol {
+  list-style-type: decimal;
+}
+
+.prose-terminal li {
+  margin-bottom: 0.4rem;
+}
+
+.prose-terminal strong {
+  color: #f0fdf4;
+  font-weight: 600;
+}
+
+.prose-terminal a {
+  color: #67e8f9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-terminal a:hover {
+  color: #34d399;
+}
+
+.prose-terminal blockquote {
+  border-left: 3px solid #10b981;
+  background-color: #0e151b;
+  padding: 0.85rem 1.1rem;
+  margin: 1.4rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: #94a3b8;
+}
+
+.prose-terminal code:not(pre code) {
+  background-color: #112029;
+  color: #67e8f9;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.86em;
+  border: 1px solid #1e3440;
+}
+
+.prose-terminal pre {
+  background-color: #0b1116 !important;
+  border: 1px solid #1b2e28;
+  border-radius: 0.5rem;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  margin: 1.4rem 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}

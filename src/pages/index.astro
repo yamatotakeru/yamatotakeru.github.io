@@ -1,0 +1,185 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TECH_STACK, LEVEL_BADGE } from '../data/stack';
+import { formatDate, APP_STATUS_STYLE, NOTE_STAGE_STYLE } from '../lib/format';
+import IdeaScorer from '../components/IdeaScorer';
+
+const apps = (await getCollection('apps')).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
+);
+
+const notes = (await getCollection('notes')).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
+);
+---
+
+<BaseLayout title="Home">
+  <!-- Hero / Whoami -->
+  <section class="pb-12 border-b border-[#1b2e28]">
+    <div class="font-mono text-xs text-emerald-400 mb-3">$ whoami --verbose</div>
+    <h1 class="font-mono text-2xl sm:text-4xl font-extrabold tracking-tight text-[#e2f5ea] leading-snug">
+      作る過程と、思考のログを<br class="hidden sm:inline" />コードと一緒に残す実験場。
+    </h1>
+    <p class="mt-4 text-sm sm:text-base text-[#7b968a] leading-relaxed max-w-2xl">
+      触っている技術スタック、個人で作ったアプリ、設計時の判断基準や思考方法を記録しています。AI とペアプロしながら構築自体を楽しみ、作った Web アプリはこのサイト内でそのまま動かせるようにしています。
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3 font-mono text-xs">
+      <a
+        href="/apps"
+        class="px-4 py-2 rounded-md bg-emerald-500 text-[#080c10] font-bold hover:bg-emerald-400 transition-colors"
+      >
+        ./apps を見る →
+      </a>
+      <a
+        href="/playground"
+        class="px-4 py-2 rounded-md border border-[#1b2e28] bg-[#0e151b] text-cyan-300 hover:border-cyan-500/60 transition-colors"
+      >
+        ./playground で動かす
+      </a>
+      <a
+        href="/notes"
+        class="px-4 py-2 rounded-md border border-[#1b2e28] bg-[#0e151b] text-[#cbd5e1] hover:border-emerald-500/50 transition-colors"
+      >
+        ./notes を読む
+      </a>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section id="stack" class="pt-12">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+      <h2 class="font-mono text-base sm:text-lg font-bold text-emerald-400">$ cat stack.json</h2>
+      <span class="font-mono text-xs text-[#7b968a]">src/data/stack.ts で管理</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {TECH_STACK.map((group) => (
+        <div class="rounded-lg border border-[#1b2e28] bg-[#0e151b] p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-[#162620] pb-2">
+            <span class="font-mono text-xs font-bold text-cyan-300">[{group.command}]</span>
+            <span class="text-xs text-[#7b968a]">{group.label}</span>
+          </div>
+          <ul class="space-y-3">
+            {group.items.map((item) => {
+              const badge = LEVEL_BADGE[item.level];
+              return (
+                <li class="space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-sm font-semibold text-[#e2f5ea]">{item.name}</span>
+                    <span class={`font-mono text-[10px] px-1.5 py-0.5 rounded border ${badge.className}`}>
+                      {badge.label}
+                    </span>
+                  </div>
+                  <p class="text-xs text-[#7b968a] leading-relaxed">{item.note}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Apps -->
+  <section id="apps" class="pt-14">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+      <h2 class="font-mono text-base sm:text-lg font-bold text-emerald-400">$ ls -la ./apps</h2>
+      <a href="/apps" class="font-mono text-xs text-cyan-300 hover:underline">
+        すべて見る ({apps.length}) →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {apps.map((app) => {
+        const status = APP_STATUS_STYLE[app.data.status] ?? APP_STATUS_STYLE.wip;
+        return (
+          <a
+            href={`/apps/${app.id}`}
+            class="group rounded-lg border border-[#1b2e28] bg-[#0e151b] p-5 flex flex-col justify-between gap-4 hover:border-emerald-500/70 transition-colors"
+          >
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-mono text-base font-bold text-[#e2f5ea] group-hover:text-emerald-300 transition-colors">
+                  {app.data.title}
+                </h3>
+                <span class={`font-mono text-[10px] px-2 py-0.5 rounded border ${status.className}`}>
+                  {status.label}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-[#7b968a] leading-relaxed">{app.data.summary}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#162620]">
+              <div class="flex flex-wrap gap-1.5">
+                {app.data.tech.map((t) => (
+                  <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-[#112029] text-cyan-300">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <span class="font-mono text-xs text-emerald-400 group-hover:translate-x-0.5 transition-transform">
+                open →
+              </span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Notes -->
+  <section id="notes" class="pt-14">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+      <h2 class="font-mono text-base sm:text-lg font-bold text-emerald-400">$ tail -n 5 ./notes/</h2>
+      <a href="/notes" class="font-mono text-xs text-cyan-300 hover:underline">
+        すべて見る ({notes.length}) →
+      </a>
+    </div>
+
+    <div class="space-y-3">
+      {notes.slice(0, 5).map((note) => {
+        const stage = NOTE_STAGE_STYLE[note.data.stage] ?? NOTE_STAGE_STYLE.growing;
+        return (
+          <a
+            href={`/notes/${note.id}`}
+            class="block group rounded-lg border border-[#1b2e28] bg-[#0e151b] p-4 sm:p-5 hover:border-emerald-500/70 transition-colors"
+          >
+            <div class="flex flex-wrap items-center gap-2 mb-2 font-mono text-xs">
+              <time class="text-[#7b968a]">{formatDate(note.data.publishedAt)}</time>
+              <span class={`text-[10px] px-2 py-0.5 rounded border ${stage.className}`}>
+                {stage.label}
+              </span>
+              {note.data.tags.map((tag) => (
+                <span class="text-[11px] px-2 py-0.5 rounded bg-[#112029] text-cyan-300">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+            <h3 class="font-mono text-sm sm:text-base font-bold text-[#e2f5ea] group-hover:text-emerald-300 transition-colors">
+              {note.data.title}
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-[#7b968a] leading-relaxed">
+              {note.data.summary}
+            </p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Interactive Playground Preview -->
+  <section class="pt-14">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+      <h2 class="font-mono text-base sm:text-lg font-bold text-emerald-400">
+        $ ./run-demo --interactive
+      </h2>
+      <a href="/playground" class="font-mono text-xs text-cyan-300 hover:underline">
+        Playground へ →
+      </a>
+    </div>
+    <p class="text-xs text-[#7b968a] mb-2">
+      ページ内で React の Web アプリが直接動くサンプルです（スライダーを動かせます）。
+    </p>
+    <IdeaScorer client:load />
+  </section>
+</BaseLayout>

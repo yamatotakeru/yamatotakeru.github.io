@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, APP_STATUS_STYLE } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps');
+  return apps.map((app) => ({
+    params: { id: app.id },
+    props: { app },
+  }));
+}
+
+const { app } = Astro.props;
+const { Content } = await render(app);
+const status = APP_STATUS_STYLE[app.data.status] ?? APP_STATUS_STYLE.wip;
+---
+
+<BaseLayout title={app.data.title} description={app.data.summary}>
+  <article>
+    <div class="mb-8 pb-6 border-b border-[#1b2e28]">
+      <a href="/apps" class="font-mono text-xs text-[#7b968a] hover:text-cyan-300 transition-colors">
+        ← cd ../apps
+      </a>
+
+      <div class="flex flex-wrap items-center gap-2 mt-4 font-mono text-xs">
+        <span class={`text-[10px] px-2 py-0.5 rounded border ${status.className}`}>
+          {status.label}
+        </span>
+        <span class="text-[#7b968a]">{app.data.category}</span>
+        <span class="text-[#7b968a]">· {formatDate(app.data.publishedAt)}</span>
+      </div>
+
+      <h1 class="font-mono text-2xl sm:text-3xl font-extrabold text-[#e2f5ea] mt-3">
+        {app.data.title}
+      </h1>
+      <p class="mt-3 text-sm text-[#94a3b8] leading-relaxed">{app.data.summary}</p>
+
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        {app.data.tech.map((t) => (
+          <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-[#112029] text-cyan-300 border border-[#1e3440]">
+            {t}
+          </span>
+        ))}
+      </div>
+
+      {(app.data.repoUrl || app.data.demoPath) && (
+        <div class="flex flex-wrap gap-3 mt-5 font-mono text-xs">
+          {app.data.demoPath && (
+            <a
+              href={app.data.demoPath}
+              class="px-3.5 py-2 rounded bg-emerald-500 text-[#080c10] font-bold hover:bg-emerald-400 transition-colors"
+            >
+              Playground で開く →
+            </a>
+          )}
+          {app.data.repoUrl && (
+            <a
+              href={app.data.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded border border-[#1b2e28] bg-[#0e151b] text-cyan-300 hover:border-cyan-500/60 transition-colors"
+            >
+              GitHub Repository ↗
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+
+    <div class="prose-terminal">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

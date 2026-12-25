@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Privacy Policy" description="公開アプリのプライバシーポリシー">
+  <article class="prose-terminal">
+    <div class="font-mono text-xs text-emerald-400 mb-2">$ cat privacy.md</div>
+    <h1 class="font-mono text-2xl sm:text-3xl font-extrabold text-[#e2f5ea] mb-6">
+      Privacy Policy
+    </h1>
+
+    <p>
+      このページは、当サイトおよび個人開発アプリ（Google Play 等で公開するアプリを含む）におけるプライバシーポリシーのテンプレートです。実際にアプリを公開する際は、アプリ名・取得する情報・お問い合わせ先に合わせて書き換えてご利用ください。
+    </p>
+
+    <h2>1. 収集する情報について</h2>
+    <p>
+      当方が提供するアプリおよび Web ツールは、特段の記載がない限り、ユーザーの個人を特定する情報を外部サーバーへ送信・収集しません。設定や履歴データはお使いの端末内（ブラウザの localStorage や端末ストレージ等）にのみ保存されます。
+    </p>
+
+    <h2>2. 外部サービスの利用について</h2>
+    <p>
+      アクセス解析や広告配信、クラッシュレポート等の外部 SDK を導入する場合は、利用するサービス名と各提供元のプライバシーポリシーへのリンクをここに記載します。
+    </p>
+
+    <h2>3. お問い合わせ</h2>
+    <p>
+      本ポリシーに関するお問い合わせは、GitHub プロフィールまたはアプリストア記載の連絡先よりご連絡ください。
+    </p>
+  </article>
+</BaseLayout>

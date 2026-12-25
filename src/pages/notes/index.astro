@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, NOTE_STAGE_STYLE } from '../../lib/format';
+
+const notes = (await getCollection('notes')).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
+);
+---
+
+<BaseLayout title="Notes" description="思考方法・設計メモ・開発ログの一覧">
+  <div class="mb-8">
+    <div class="font-mono text-xs text-emerald-400 mb-2">$ ls -lt ./notes/</div>
+    <h1 class="font-mono text-2xl sm:text-3xl font-extrabold text-[#e2f5ea]">
+      Thinking &amp; Dev Notes
+    </h1>
+    <p class="mt-2 text-sm text-[#7b968a]">
+      アプリをどう設計したか、普段どう考えて意思決定しているかのログ。完成前でも <code class="font-mono text-amber-300">seed</code> / <code class="font-mono text-cyan-300">growing</code> として書き溜めています。
+    </p>
+  </div>
+
+  <div class="space-y-3">
+    {notes.map((note) => {
+      const stage = NOTE_STAGE_STYLE[note.data.stage] ?? NOTE_STAGE_STYLE.growing;
+      return (
+        <a
+          href={`/notes/${note.id}`}
+          class="block group rounded-lg border border-[#1b2e28] bg-[#0e151b] p-5 hover:border-emerald-500/70 transition-colors"
+        >
+          <div class="flex flex-wrap items-center gap-2 mb-2 font-mono text-xs">
+            <time class="text-[#7b968a]">{formatDate(note.data.publishedAt)}</time>
+            <span class={`text-[10px] px-2 py-0.5 rounded border ${stage.className}`}>
+              {stage.label}
+            </span>
+            {note.data.tags.map((tag) => (
+              <span class="text-[11px] px-2 py-0.5 rounded bg-[#112029] text-cyan-300">
+                #{tag}
+              </span>
+            ))}
+          </div>
+          <h2 class="font-mono text-base sm:text-lg font-bold text-[#e2f5ea] group-hover:text-emerald-300 transition-colors">
+            {note.data.title}
+          </h2>
+          <p class="mt-1.5 text-xs sm:text-sm text-[#7b968a] leading-relaxed">
+            {note.data.summary}
+          </p>
+        </a>
+      );
+    })}
+  </div>
+</BaseLayout>

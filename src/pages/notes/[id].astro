@@ -1,0 +1,48 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, NOTE_STAGE_STYLE } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((note) => ({
+    params: { id: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const stage = NOTE_STAGE_STYLE[note.data.stage] ?? NOTE_STAGE_STYLE.growing;
+---
+
+<BaseLayout title={note.data.title} description={note.data.summary}>
+  <article>
+    <div class="mb-8 pb-6 border-b border-[#1b2e28]">
+      <a href="/notes" class="font-mono text-xs text-[#7b968a] hover:text-cyan-300 transition-colors">
+        ← cd ../notes
+      </a>
+
+      <div class="flex flex-wrap items-center gap-2 mt-4 font-mono text-xs">
+        <time class="text-[#7b968a]">{formatDate(note.data.publishedAt)}</time>
+        <span class={`text-[10px] px-2 py-0.5 rounded border ${stage.className}`}>
+          {stage.label}
+        </span>
+        {note.data.tags.map((tag) => (
+          <span class="text-[11px] px-2 py-0.5 rounded bg-[#112029] text-cyan-300">
+            #{tag}
+          </span>
+        ))}
+      </div>
+
+      <h1 class="font-mono text-2xl sm:text-3xl font-extrabold text-[#e2f5ea] mt-3 leading-snug">
+        {note.data.title}
+      </h1>
+      <p class="mt-3 text-sm text-[#94a3b8] leading-relaxed">{note.data.summary}</p>
+    </div>
+
+    <div class="prose-terminal">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
