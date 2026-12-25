@@ -14,10 +14,10 @@ const {
 const pathname = Astro.url.pathname;
 
 const navItems = [
-  { href: '/', label: './home' },
-  { href: '/apps', label: './apps' },
-  { href: '/notes', label: './notes' },
-  { href: '/playground', label: './playground' },
+  { href: '/', label: 'Home' },
+  { href: '/apps', label: 'Apps' },
+  { href: '/notes', label: 'Notes' },
+  { href: '/playground', label: 'Playground' },
 ];
 
 function isActive(href: string): boolean {
@@ -33,7 +33,7 @@ function isActive(href: string): boolean {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title} | ~/personal-lab</title>
+    <title>{title} | personal-lab</title>
   </head>
   <body class="min-h-screen flex flex-col bg-[#080c10] text-[#e2f5ea]">
     <!-- Subtle top terminal status bar -->
@@ -42,10 +42,7 @@ function isActive(href: string): boolean {
         <a href="/" class="flex items-center gap-2.5 group">
           <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
           <span class="font-mono font-bold text-sm sm:text-base text-[#e2f5ea] group-hover:text-emerald-300 transition-colors">
-            ~/personal-lab
-          </span>
-          <span class="hidden sm:inline-block font-mono text-[11px] px-2 py-0.5 rounded bg-[#0b2920] text-emerald-300 border border-[#194738]">
-            status: online
+            personal-lab
           </span>
         </a>
 
@@ -73,12 +70,10 @@ function isActive(href: string): boolean {
 
     <footer class="border-t border-[#1b2e28] bg-[#0a0f14]">
       <div class="max-w-4xl mx-auto px-5 py-6 flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#7b968a]">
-        <div>
-          <span class="text-emerald-400">$</span> echo "Built with Astro + React + Tailwind on GitHub Pages"
-        </div>
+        <div>Built with Astro + React + Tailwind on GitHub Pages</div>
         <div class="flex items-center gap-4">
-          <a href="/privacy" class="hover:text-cyan-300 transition-colors">privacy.md</a>
-          <a href="/playground" class="hover:text-cyan-300 transition-colors">playground</a>
+          <a href="/privacy" class="hover:text-cyan-300 transition-colors">Privacy</a>
+          <a href="/playground" class="hover:text-cyan-300 transition-colors">Playground</a>
         </div>
       </div>
     </footer>

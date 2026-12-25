@@ -10,7 +10,6 @@ const notes = (await getCollection('notes')).sort(
 
 <BaseLayout title="Notes" description="思考方法・設計メモ・開発ログの一覧">
   <div class="mb-8">
-    <div class="font-mono text-xs text-emerald-400 mb-2">$ ls -lt ./notes/</div>
     <h1 class="font-mono text-2xl sm:text-3xl font-extrabold text-[#e2f5ea]">
       Thinking &amp; Dev Notes
     </h1>
@@ -20,8 +19,8 @@ const notes = (await getCollection('notes')).sort(
   </div>
 
   {notes.length === 0 ? (
-    <div class="rounded-lg border border-dashed border-[#1b2e28] bg-[#0e151b]/60 p-8 font-mono text-xs sm:text-sm text-[#7b968a]">
-      <span class="text-emerald-400">$</span> total 0 — まだ公開中のノートはありません。
+    <div class="rounded-lg border border-dashed border-[#1b2e28] bg-[#0e151b]/60 p-8 text-sm text-[#7b968a]">
+      まだ公開中のノートはありません。
     </div>
   ) : (
     <div class="space-y-3">
